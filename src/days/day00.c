@@ -4,10 +4,17 @@
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the FSF, either version 3 of the License, or (at your option) any later
- * version. See the LICENSE file in the root of this repository for full license
- * text or visit: <https://www.gnu.org/licenses/gpl-3.0.html>.
+ * version. See the LICENSE file in the root of this repository for full
+ * license text or visit: <https://www.gnu.org/licenses/gpl-3.0.html>.
  */
 
+/*
+ * advent of code 2026 - day 0
+ *
+ * example day to build scaffolding around.
+ * part 1 will return the input as is, and part 2
+ * converts all lowercase letters to uppercase.
+ */
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -27,7 +34,7 @@
 char *part1(const char *input) { return answer("%s", input); }
 
 /**
- * part1 - day 0 (dummy day) part 2 solution
+ * part2 - day 0 (dummy day) part 2 solution
  * @input: the puzzle input
  *
  * day 0 is a dummy day to test the scaffolding for the repository.

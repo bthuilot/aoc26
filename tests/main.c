@@ -3,11 +3,10 @@
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
- * the FSF, either version 3 of the License, or (at your option) any later version.
- * See the LICENSE file in the root of this repository for full license text or
- * visit: <https://www.gnu.org/licenses/gpl-3.0.html>.
+ * the FSF, either version 3 of the License, or (at your option) any later
+ * version. See the LICENSE file in the root of this repository for full
+ * license text or visit: <https://www.gnu.org/licenses/gpl-3.0.html>.
  */
-
 
 #include <assert.h>
 #include <errno.h>
@@ -38,7 +37,12 @@ typedef struct {
 
 TestCase testcases[] = {
     {0, ONE, "hello, world!", "hello, world!"},
-    { 0, TWO, "hello, world!", "HELLO, WORLD!"},
+    {0, TWO, "hello, world!", "HELLO, WORLD!"},
+    {1, ONE,
+     "57\n57\n55\n57\n76\n78\n57\n45\n43\n78\n43\n76\n43\n78\n57\n45\n57\n76\n4"
+     "3\n43\n76",
+     "186276"},
+    {1, TWO, "57\n57\n55\n57\n76\n78\n57\n45\n43\n78\n43\n76\n43\n78\n57\n45\n57\n76\n43\n43\n76", "193050"},
 };
 
 

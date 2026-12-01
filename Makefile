@@ -2,9 +2,9 @@
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
-# the FSF, either version 3 of the License, or (at your option) any later version.
-# See the LICENSE file in the root of this repository for full license text or
-# visit: <https://www.gnu.org/licenses/gpl-3.0.html>.
+# the FSF, either version 3 of the License, or (at your option) any later
+# version. See the LICENSE file in the root of this repository for full
+# license text or visit: <https://www.gnu.org/licenses/gpl-3.0.html>.
 
 CC ?= cc
 CFLAGS := -std=c17 -Wall -Wextra -g -fsanitize=address -Isrc
@@ -12,7 +12,7 @@ LDFLAGS := -fsanitize=address
 
 DAYS := $(patsubst src/days/day%.c,day%,$(wildcard src/days/day*.c))
 
-CSRCS := $(wildcard src/days/day*.c) src/main.c src/aoc.h
+CSRCS := $(wildcard src/days/day*.c) src/main.c src/aoc.h $(wildcard src/utils/*.h) $(wildcard src/utils/*.c)
 
 BUILDDIR := $(shell pwd)/build
 LOCALBIN := $(shell pwd)/bin
@@ -27,13 +27,16 @@ all: $(DAYS)
 $(DAYS): day%: $(LOCALBIN)/day%
 	@true
 
-$(LOCALBIN)/day%: $(BUILDDIR)/main-%.o $(BUILDDIR)/day%.o | $(LOCALBIN)
+$(LOCALBIN)/day%: $(BUILDDIR)/main-%.o $(BUILDDIR)/day%.o $(BUILDDIR)/str.o | $(LOCALBIN)
 	$(CC) $(LDFLAGS) -o $@ $^
 
 $(BUILDDIR)/main-%.o: src/main.c src/aoc.h | $(BUILDDIR)
 	$(CC) $(CFLAGS) -DDAY=$* -c $< -o $@
 
-$(BUILDDIR)/day%.o: src/days/day%.c src/aoc.h | $(BUILDDIR)
+$(BUILDDIR)/day%.o: src/days/day%.c src/aoc.h src/utils/str.h | $(BUILDDIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(BUILDDIR)/str.o: src/utils/str.c src/utils/str.h | $(BUILDDIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(BUILDDIR):
