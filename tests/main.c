@@ -42,7 +42,19 @@ TestCase testcases[] = {
      "57\n57\n55\n57\n76\n78\n57\n45\n43\n78\n43\n76\n43\n78\n57\n45\n57\n76\n4"
      "3\n43\n76",
      "186276"},
-    {1, TWO, "57\n57\n55\n57\n76\n78\n57\n45\n43\n78\n43\n76\n43\n78\n57\n45\n57\n76\n43\n43\n76", "193050"},
+    {1, TWO,
+     "57\n57\n55\n57\n76\n78\n57\n45\n43\n78\n43\n76\n43\n78\n57\n45\n57\n76\n4"
+     "3\n43\n76",
+     "193050"},
+    {2, ONE, "obbvb", "16"},
+    {2, ONE, "roygbv", "11"},
+    {2, ONE, "vbgyor", "30"},
+    {2, ONE, "vvvvvv", "35"},
+        {2, TWO, "rybryb", "32"},
+    {2, TWO, "vrvbvg", "33"},
+    {2, TWO, "groovyyoyo", "55"},
+    {2, TWO, "roygbvroygbvroygbv", "103"},
+    
 };
 
 

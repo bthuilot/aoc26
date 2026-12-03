@@ -9,7 +9,7 @@
  */
 
 /*
- * advent of code 2026 - day 0
+ * advent of code 2026 - day 1
  * https://adventofcode.com/2026/day/1
  *
  * I'm all ready regretting choosing C :/
