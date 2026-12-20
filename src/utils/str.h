@@ -8,6 +8,8 @@
  * license text or visit: <https://www.gnu.org/licenses/gpl-3.0.html>.
  */
 
+#include <stdbool.h>
+
 /**
  * split_lines - splits the input into lines
  * @input: the input to the puzzle.
@@ -27,3 +29,6 @@ char **split_lines(const char *input);
  * @input: the result of calling split_lines().
  */
 void free_lines(char **lines);
+
+
+char *filter_string_chars(const char *str, bool (*filter)(char));

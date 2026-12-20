@@ -11,6 +11,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdbool.h>
 
 char **split_lines(const char *input) {
   int count = 1;
@@ -45,6 +46,21 @@ char **split_lines(const char *input) {
     line_num++;
   }
 
+  return result;
+}
+
+
+char *filter_string_chars(const char *str, bool (*filter)(char)) {
+  size_t str_len = strlen(str);
+  char *result = (char *)malloc(sizeof(*str) * str_len);
+  size_t result_i = 0;
+  for (size_t i = 0; str[i] != '\0'; i++) {
+    if (filter(str[i])) {
+      result[result_i] = str[i];
+      result_i++;
+    }
+  }
+  result[result_i] = '\0';
   return result;
 }
 
