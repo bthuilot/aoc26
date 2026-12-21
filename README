@@ -59,4 +59,10 @@ is installed on the system
 tests
 -----
 
-// TODO
+tests are run via the binary `test/main.c`.
+each test is added per day and part to the `testcases[]` variable,
+with the day, part, expected input and expected output.
+to run the tests use:
+
+    $ make run-tests
+

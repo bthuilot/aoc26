@@ -56,7 +56,7 @@ $(LOCALBIN)/tests: tests/main.c | $(LOCALBIN)
 
 ##@ tests
 
-run-tests: $(LOCALBIN)/tests
+run-tests: tests
 	PATH="$$PATH:$(LOCALBIN)" "$(LOCALBIN)/tests" $(if $(DAY),-d '$(DAY)') 
 
 ## dev tools
