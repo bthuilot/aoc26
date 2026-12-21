@@ -22,6 +22,7 @@ LOCALBIN := $(shell pwd)/bin
 
 ##@ building
 
+.PHONY: all
 all: $(DAYS)
 
 $(DAYS): day%: $(LOCALBIN)/day%

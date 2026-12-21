@@ -30,5 +30,4 @@ char **split_lines(const char *input);
  */
 void free_lines(char **lines);
 
-
 char *filter_string_chars(const char *str, bool (*filter)(char));

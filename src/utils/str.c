@@ -8,10 +8,10 @@
  * license text or visit: <https://www.gnu.org/licenses/gpl-3.0.html>.
  */
 
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <stdbool.h>
 
 char **split_lines(const char *input) {
   int count = 1;
@@ -48,7 +48,6 @@ char **split_lines(const char *input) {
 
   return result;
 }
-
 
 char *filter_string_chars(const char *str, bool (*filter)(char)) {
   size_t str_len = strlen(str);

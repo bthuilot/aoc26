@@ -33,15 +33,14 @@
  */
 
 #include <ctype.h>
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <stdbool.h>
 
 #include "../aoc.h"
 #include "../utils/str.h"
-
 
 /**
  * validate_inst - validates an instruction will print a barcode
@@ -92,8 +91,8 @@ static int min_barcode_cost(char *barcode) {
  * part1 - day 4 part 1 solution
  * @input: the puzzle input
  *
- * Return: the product of the 3 container IDs with the
- * highest occurance formatted using answer().
+ * Return: the sum of all the minimum costs to
+ * print the barcodes on each line.
  */
 char *part1(const char *input) {
   char **lines = split_lines(input);
@@ -104,12 +103,10 @@ char *part1(const char *input) {
     total_cost += min_cost;
   }
 
-
   char *a = answer("%lld", total_cost);
   free_lines(lines);
   return a;
 }
-
 
 /**
  * remove_newlines - returns true if c is not a newline
@@ -117,16 +114,14 @@ char *part1(const char *input) {
  *
  * Return: boolean indicating if 'c' is a newline.
  */
-static bool remove_newlines(char c) {
-  return c != '\n';
-}
+static bool remove_newlines(char c) { return c != '\n'; }
 
 /**
- * part2 - day 1 part 2 solution
+ * part2 - day 4 part 2 solution
  * @input: the puzzle input
  *
- * Return: the product of the 3 container IDs with the
- * least occurance formatted using answer().
+ * Return: the minimum cost to print the barcode
+ * as a whole.
  */
 char *part2(const char *input) {
   char *single_line = filter_string_chars(input, remove_newlines);

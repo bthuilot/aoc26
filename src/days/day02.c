@@ -75,13 +75,13 @@ int waypoint_rank(char waypoint) {
   return -1;
 }
 
-
 int calculate_distance(const char *program) {
-   int distance = 0, cur_waypoint = parse_waypoint('r');
+  int distance = 0, cur_waypoint = parse_waypoint('r');
   for (size_t i = 0; i < strlen(program); i++) {
     int next_waypoint = parse_waypoint(program[i]);
-    distance += (next_waypoint > cur_waypoint) ? next_waypoint - cur_waypoint :
-      (WAYPOINT_COUNT - cur_waypoint) + next_waypoint;
+    distance += (next_waypoint > cur_waypoint)
+                    ? next_waypoint - cur_waypoint
+                    : (WAYPOINT_COUNT - cur_waypoint) + next_waypoint;
     cur_waypoint = next_waypoint;
   }
   return distance;
@@ -105,7 +105,6 @@ int cmp_waypoint(const void *a, const void *b) {
   return (x > y) - (x < y);
 }
 
-
 /**
  * part2 - day 2 part 2 solution
  * @input: the puzzle input
@@ -117,9 +116,9 @@ int cmp_waypoint(const void *a, const void *b) {
 char *part2(const char *input) {
   size_t len = strlen(input);
   char *program = malloc(len + 1);
-  if (!program) return answer("unable to malloc");
+  if (!program)
+    return answer("unable to malloc");
   memcpy(program, input, len + 1);
-
 
   qsort(program, len, sizeof(char), cmp_waypoint);
 
